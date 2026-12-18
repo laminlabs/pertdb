@@ -33,4 +33,5 @@ def test(session: nox.Session) -> None:
 def docs(session: nox.Session) -> None:
     run(session, "lamin init --storage ./docsbuild --modules bionty,pertdb")
     build_docs(session, strict=False)
+    run(session, "lamin disconnect --here")
     upload_docs_artifact()
